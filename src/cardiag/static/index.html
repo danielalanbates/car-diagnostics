@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Car Diagnostics</title>
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="21" class="logo-ring"/>
+        <path d="M10.5 31 A16.5 16.5 0 0 1 37.5 31" class="logo-arc"/>
+        <line x1="24" y1="29" x2="33" y2="17.5" class="logo-needle"/>
+        <circle cx="24" cy="29" r="3.2" class="logo-hub"/>
+      </svg>
+      <div>
+        <h1>Car Diagnostics</h1>
+        <p>Local OBD-II reader</p>
+      </div>
+    </div>
+    <div id="link-chip" class="chip">Not connected</div>
+  </header>
+
+  <main class="layout">
+    <section class="card connection" aria-labelledby="h-connection">
+      <h2 id="h-connection">Connection</h2>
+      <label class="field">
+        <span>Adapter</span>
+        <select id="port"></select>
+      </label>
+      <p id="port-hint" class="muted small"></p>
+      <div class="actions">
+        <button id="connect" class="btn primary" type="button">Connect</button>
+        <button id="disconnect" class="btn" type="button" disabled>Disconnect</button>
+      </div>
+      <dl class="facts">
+        <div><dt>Adapter</dt><dd id="f-adapter">Not connected</dd></div>
+        <div><dt>Protocol</dt><dd id="f-protocol">&mdash;</dd></div>
+        <div><dt>VIN</dt><dd id="f-vin" class="mono">&mdash;</dd></div>
+        <div><dt>Model year</dt><dd id="f-year">&mdash;</dd></div>
+        <div><dt>Make and region</dt><dd id="f-origin">&mdash;</dd></div>
+      </dl>
+      <p id="notice" class="notice" role="status"></p>
+      <p id="problem" class="notice error" role="alert"></p>
+    </section>
+
+    <section class="card health" aria-labelledby="h-health">
+      <h2 id="h-health">Health</h2>
+      <div id="health" class="health-state idle">
+        <span class="state-dot" aria-hidden="true"></span>
+        <span id="health-text">Connect an adapter to start</span>
+      </div>
+      <ul id="findings" class="findings"></ul>
+      <h3>Readiness monitors</h3>
+      <ul id="readiness" class="readiness"></ul>
+    </section>
+
+    <section class="card live" aria-labelledby="h-live">
+      <div class="card-head">
+        <h2 id="h-live">Live data</h2>
+        <span id="updated" class="muted"></span>
+      </div>
+      <div id="dials" class="dials"></div>
+      <div id="tiles" class="tiles"></div>
+    </section>
+
+    <section class="card codes" aria-labelledby="h-codes">
+      <h2 id="h-codes">Trouble codes</h2>
+      <table class="codes-table">
+        <thead>
+          <tr><th scope="col">Code</th><th scope="col">Meaning</th><th scope="col">Where</th></tr>
+        </thead>
+        <tbody id="codes"></tbody>
+      </table>
+      <div class="actions">
+        <button id="clear" class="btn danger" type="button" disabled>Clear codes</button>
+        <span id="clear-note" class="muted small"></span>
+      </div>
+      <p class="muted small">Clearing erases stored codes and freeze-frame data and resets the emissions monitors.</p>
+    </section>
+
+    <section class="card trend" aria-labelledby="h-trend">
+      <div class="card-head">
+        <h2 id="h-trend">Trend</h2>
+        <div class="legend">
+          <span><i class="sw series-rpm"></i>Engine speed</span>
+          <span><i class="sw series-coolant"></i>Coolant</span>
+        </div>
+      </div>
+      <svg id="trend" class="trend-chart" viewBox="0 0 640 220" preserveAspectRatio="none"
+           role="img" aria-label="Engine speed and coolant temperature over recent readings"></svg>
+      <p class="muted small">Last 300 readings, about five minutes. Engine speed scale 0 to 7000 rpm; coolant 40 to 120 &deg;C.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Readings stay on this computer. Findings are rules of thumb, not a diagnosis.</p>
+  </footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>
