@@ -1,0 +1,11 @@
+Car Diagnostics
+Copyright (c) 2026 Daniel Bates / Bates LLC.  All rights reserved.
+
+Third-party components
+
+- python-OBD 0.7.3, GNU General Public License v2.0. Reads OBD-II data through
+  the adapter. It is installed as a separate dependency and is not copied into
+  this repository. If you distribute a bundle that includes python-OBD, the
+  GPL-2.0 terms apply to that bundle.
+- pyserial 3.5, BSD licence. Serial port access. A dependency of python-OBD.
+- pint 0.24.4, BSD licence. Units. A dependency of python-OBD.

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cardiag"
+version = "0.1.0"
+description = "Read trouble codes and live data from an ELM327-compatible OBD-II adapter, with a local web interface."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "PolyForm-Noncommercial-1.0.0" }
+dependencies = ["obd>=0.7.3"]
+
+[project.scripts]
+cardiag = "cardiag.cli:main"
+
+[project.urls]
+Homepage = "https://batesai.org"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cardiag = ["static/*"]

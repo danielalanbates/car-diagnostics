@@ -1,0 +1,19 @@
+# Personal, local and session data
+data/
+notes/
+archive/
+config.local.*
+*.vin.txt
+*.csv
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+
+# macOS
+.DS_Store
